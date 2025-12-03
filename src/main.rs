@@ -1,8 +1,13 @@
 use std::alloc::{Layout, alloc, dealloc, realloc};
 use std::fmt::{Debug, Formatter, Result as FmtResult};
+use std::marker::PhantomData;
 use std::ops::{Index, IndexMut};
 use std::ptr;
 use std::ptr::NonNull;
+
+use crate::my_iter::MyIter;
+
+mod my_iter;
 
 struct MyVec<T> {
     ptr: NonNull<T>,
@@ -109,6 +114,16 @@ impl<T> MyVec<T> {
         self.ptr = new_ptr;
         self.capacity = new_capacity;
     }
+
+    fn iter<'a>(&'a self) -> MyIter<'a, T> {
+        unsafe {
+            MyIter {
+                ptr: self.ptr.as_ptr(),
+                end: self.ptr.as_ptr().add(self.len),
+                _marker: PhantomData,
+            }
+        }
+    }
 }
 
 impl<T> Index<usize> for MyVec<T> {
@@ -165,6 +180,12 @@ fn main() {
     myvec2.push(1);
     myvec2.push(2);
     myvec2.push(3);
+
+    let mut iter1 = myvec1.iter();
+
+    while let Some(item) = iter1.next() {
+        println!("{}", item);
+    }
 
     let item = myvec2[1];
     println!("item at index 1: {}", item);
