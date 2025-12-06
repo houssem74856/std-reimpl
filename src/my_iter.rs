@@ -1,5 +1,7 @@
 use std::marker::PhantomData;
 
+use crate::my_map::MyMap;
+
 pub struct MyIter<'a, T> {
     pub ptr: *const T,
     pub end: *const T,
@@ -17,5 +19,13 @@ impl<'a, T> MyIter<'a, T> {
                 Some(item)
             }
         }
+    }
+
+    pub fn map<'b, U, F>(&'b mut self, f: F) -> MyMap<'b, T, U, F>
+    where
+        'b: 'a,
+        F: FnMut(&T) -> U,
+    {
+        MyMap { iter: self, f }
     }
 }

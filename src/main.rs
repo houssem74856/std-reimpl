@@ -8,6 +8,7 @@ use std::ptr::NonNull;
 use crate::my_iter::MyIter;
 
 mod my_iter;
+mod my_map;
 
 struct MyVec<T> {
     ptr: NonNull<T>,
@@ -182,6 +183,7 @@ fn main() {
     myvec2.push(3);
 
     let mut iter1 = myvec1.iter();
+    let results = myvec2.iter().map(|x| x * 10).collect();
 
     while let Some(item) = iter1.next() {
         println!("{}", item);
@@ -200,4 +202,5 @@ fn main() {
 
     println!("myvec1: {:?}", myvec1);
     println!("myvec2: {:?}", myvec2);
+    println!("resutls: {:?}", results);
 }
