@@ -21,9 +21,8 @@ impl<'a, T> MyIter<'a, T> {
         }
     }
 
-    pub fn map<'b, U, F>(&'b mut self, f: F) -> MyMap<'b, T, U, F>
+    pub fn map<U, F>(self, f: F) -> MyMap<'a, T, U, F>
     where
-        'b: 'a,
         F: FnMut(&T) -> U,
     {
         MyMap { iter: self, f }

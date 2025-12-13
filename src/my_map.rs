@@ -4,7 +4,7 @@ pub struct MyMap<'a, T, U, F>
 where
     F: FnMut(&T) -> U,
 {
-    pub iter: &'a mut MyIter<'a, T>,
+    pub iter: MyIter<'a, T>,
     pub f: F,
 }
 
