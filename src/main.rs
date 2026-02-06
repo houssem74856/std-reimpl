@@ -7,6 +7,7 @@ use std::ptr::NonNull;
 
 use crate::my_iter::MyIter;
 
+mod my_filter;
 mod my_iter;
 mod my_map;
 
@@ -171,6 +172,7 @@ impl<T: Debug> Debug for MyVec<T> {
 fn main() {
     let mut myvec1 = MyVec::new();
     let mut myvec2 = MyVec::with_capacity(5);
+    let mut myvec3 = MyVec::new();
 
     myvec1.push("hello".to_string());
     myvec1.push("houssem".to_string());
@@ -182,8 +184,21 @@ fn main() {
     myvec2.push(2);
     myvec2.push(3);
 
+    myvec3.push("hello".to_string());
+    myvec3.push("houssem".to_string());
+
+    let mut counter = 0;
+
     let mut iter1 = myvec1.iter();
     let results = myvec2.iter().map(|x| x * 10).collect();
+    let results3 = myvec3
+        .iter()
+        .filter(|_x| {
+            let result = counter % 2 == 0;
+            counter += 1;
+            result
+        })
+        .collect();
 
     while let Some(item) = iter1.next() {
         println!("{}", item);
@@ -203,4 +218,5 @@ fn main() {
     println!("myvec1: {:?}", myvec1);
     println!("myvec2: {:?}", myvec2);
     println!("resutls: {:?}", results);
+    println!("resutls3: {:?}", results3);
 }

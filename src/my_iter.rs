@@ -1,5 +1,6 @@
 use std::marker::PhantomData;
 
+use crate::my_filter::MyFilter;
 use crate::my_map::MyMap;
 
 pub struct MyIter<'a, T> {
@@ -26,5 +27,12 @@ impl<'a, T> MyIter<'a, T> {
         F: FnMut(&T) -> U,
     {
         MyMap { iter: self, f }
+    }
+
+    pub fn filter<P>(self, p: P) -> MyFilter<'a, T, P>
+    where
+        P: FnMut(&T) -> bool,
+    {
+        MyFilter { iter: self, p }
     }
 }

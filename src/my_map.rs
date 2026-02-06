@@ -16,7 +16,7 @@ where
         let mut results = MyVec::new();
 
         while let Some(item) = self.iter.next() {
-            results.push((self.f)(&item));
+            results.push((self.f)(item));
         }
 
         results
